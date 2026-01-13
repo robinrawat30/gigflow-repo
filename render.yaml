@@ -1,0 +1,31 @@
+services:
+  # Backend Web Service
+  - type: web
+    name: gigflow-backend
+    env: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        fromConfig: true # You will set this in the Render dashboard
+      - key: JWT_SECRET
+        generateValue: true # Render will generate a random secret for you
+      - key: CLIENT_URL
+        fromConfig: true # The URL of your deployed frontend
+      - key: PORT
+        value: 10000
+
+  # Frontend Static Site (Optional, if you want to deploy frontend on Render too)
+  - type: static
+    name: gigflow-frontend
+    env: static
+    rootDir: client
+    buildCommand: npm install && npm run build
+    publishDir: dist
+    envVars:
+      - key: VITE_API_URL
+        fromConfig: true # The URL of your deployed backend

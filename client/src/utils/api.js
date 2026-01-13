@@ -17,7 +17,8 @@ export const apiCall = async (endpoint, method = 'GET', body = null) => {
     // For local dev with proxy, we could just use /api/... but we didn't setup vite proxy.
     // So using full URL.
     try {
-        const res = await fetch(`http://localhost:5000${endpoint}`, options);
+        const baseUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+        const res = await fetch(`${baseUrl}${endpoint}`, options);
         // Handle non-JSON responses (like 404 HTML or 500 text)
         const contentType = res.headers.get("content-type");
         if (contentType && contentType.indexOf("application/json") !== -1) {
